@@ -3,15 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的第一个网站</title>
+    <title>小星的空间 | 个人主页</title>
     <!-- 引入外部 CSS 文件 -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1 id="title">欢迎来到我的网站！</h1>
-    <button id="myBtn">点击我</button>
+    <!-- 背景装饰光斑 -->
+    <div class="blob blob--pink" aria-hidden="true"></div>
+    <div class="blob blob--purple" aria-hidden="true"></div>
 
-    <!-- 引入外部 JS 文件 -->
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="#hero" class="navbar__logo" id="navLogo">✨ 小星的空间</a>
+            <ul class="navbar__menu" id="navMenu"></ul>
+            <div class="navbar__actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="切换深色模式">🌙</button>
+                <button class="navbar__burger" id="menuToggle" aria-label="打开菜单">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 首屏 -->
+    <header class="hero" id="hero">
+        <div class="container hero__inner">
+            <p class="hero__greeting" id="heroGreeting"></p>
+            <h1 class="hero__title" id="heroTitle"></h1>
+            <p class="hero__typewriter"><span id="typeText"></span><span class="caret" aria-hidden="true"></span></p>
+            <p class="hero__tagline" id="heroTagline"></p>
+            <div class="hero__cta">
+                <button class="btn btn--primary" id="ctaBtn"></button>
+                <a class="btn btn--ghost" href="#contact" id="ctaContact"></a>
+            </div>
+            <!-- 竖屏底部快捷触点 -->
+            <div class="hero__quick" id="heroQuick">
+                <button class="quick-btn" id="quickCopy" aria-label="复制邮箱">
+                    <span class="quick-btn__icon">📮</span>
+                    <span class="quick-btn__label">复制邮箱</span>
+                </button>
+                <button class="quick-btn" id="quickTheme" aria-label="切换主题">
+                    <span class="quick-btn__icon" id="quickThemeIcon">🌙</span>
+                    <span class="quick-btn__label">主题</span>
+                </button>
+            </div>
+        </div>
+        <a href="#about" class="scroll-hint" aria-label="向下滚动">⌄</a>
+    </header>
+
+    <main>
+        <!-- 关于我 -->
+        <section class="section" id="about">
+            <div class="container">
+                <h2 class="section__title reveal">🌸 关于我</h2>
+                <div class="glass about reveal">
+                    <div class="about__avatar" aria-hidden="true"></div>
+                    <p class="about__text" id="aboutText"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特色卡片 -->
+        <section class="section" id="features">
+            <div class="container">
+                <h2 class="section__title reveal">💡 我的技能</h2>
+                <div class="features-grid" id="featuresGrid"></div>
+            </div>
+        </section>
+
+        <!-- 联系我 -->
+        <section class="section" id="contact">
+            <div class="container">
+                <h2 class="section__title reveal">📮 联系我</h2>
+                <div class="glass contact reveal">
+                    <p class="contact__label">我的邮箱</p>
+                    <p class="contact__email" id="contactEmail"></p>
+                    <button class="btn btn--primary" id="copyBtn">复制邮箱</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p id="footerText"></p>
+        </div>
+    </footer>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- 内容配置优先于逻辑脚本加载 -->
+    <script src="config.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
