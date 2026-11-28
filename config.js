@@ -34,7 +34,7 @@ window.SITE_CONFIG = {
   },
 
   // GitHub 仓库地址（页脚显示，留空则不显示）
-  github: "https://github.com/your-name/Web_project",
+  github: "https://github.com/Lxh-57/web",
 
   // Hero 区
   hero: {
