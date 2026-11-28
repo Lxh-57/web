@@ -377,6 +377,10 @@ body::after {
     scroll-margin-top: 72px;
 }
 
+.section[hidden] {
+    display: none;
+}
+
 .section__title {
     font-size: clamp(1.6rem, 4vw, 2.2rem);
     text-align: center;
@@ -489,6 +493,89 @@ body::after {
 .feature-card__desc {
     color: var(--text-soft);
     font-size: 0.92rem;
+}
+
+/* ==========================================================
+   我的过去（时间轴）
+   ========================================================== */
+.timeline {
+    position: relative;
+    max-width: 760px;
+    margin-inline: auto;
+    padding-left: 32px;
+}
+
+/* 竖向轴线：品牌渐变 */
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--primary));
+}
+
+.timeline__item {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.timeline__item:last-child {
+    margin-bottom: 0;
+}
+
+/* 节点：空心圆环，中心与轴线对齐 */
+.timeline__node {
+    position: absolute;
+    left: -32px;
+    top: 16px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    background: var(--glass-strong);
+    box-shadow: var(--shadow);
+    transition: background var(--transition), border-color var(--transition),
+        transform var(--transition);
+}
+
+/* 事件内容：毛玻璃卡片，悬停时放大显示 */
+.timeline__card {
+    padding: 26px 30px;
+    transform-origin: left center;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.timeline__item:hover .timeline__card {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.timeline__item:hover .timeline__node {
+    background: var(--gradient);
+    border-color: transparent;
+    transform: scale(1.15);
+}
+
+/* 时间地点：灰白小字（格式 YYYY-MM-DD    地点） */
+.timeline__meta {
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+/* 标题：较大字体 */
+.timeline__title {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+/* 正文：正常字体 */
+.timeline__text {
+    color: var(--text);
+    font-size: 0.95rem;
 }
 
 /* ==========================================================
@@ -662,6 +749,26 @@ body::after {
         flex-direction: column;
         text-align: center;
         padding: 32px 24px;
+    }
+
+    .timeline {
+        padding-left: 28px;
+    }
+
+    .timeline::before {
+        left: 6px;
+    }
+
+    .timeline__node {
+        left: -28px;
+        top: 14px;
+        width: 14px;
+        height: 14px;
+        border-width: 2.5px;
+    }
+
+    .timeline__card {
+        padding: 20px;
     }
 
     .blob--pink { width: 260px; height: 260px; }

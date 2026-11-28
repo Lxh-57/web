@@ -90,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navItems = [
         { label: '关于我', href: '#about' },
         { label: '我的技能', href: '#features' },
+        { label: '我的过去', href: '#history' },
         { label: '联系我', href: '#contact' }
     ];
     $('navMenu').innerHTML = navItems
@@ -106,6 +107,50 @@ document.addEventListener('DOMContentLoaded', () => {
                 <p class="feature-card__desc">${f.desc}</p>
             </article>`)
         .join('');
+
+    // 我的过去（时间轴；未配置则隐藏整个板块）
+    const timelineEntries = Array.isArray(cfg.timeline) ? cfg.timeline : [];
+    const historySection = $('history');
+    const timelineList = $('timelineList');
+    if (historySection && timelineList) {
+        if (timelineEntries.length) {
+            timelineEntries.forEach((ev) => {
+                const date = ev && ev.date ? String(ev.date).trim() : '';
+                const place = ev && ev.place ? String(ev.place).trim() : '';
+                const title = ev && ev.title ? String(ev.title) : '';
+                const text = ev && ev.text ? String(ev.text) : '';
+
+                const item = document.createElement('div');
+                item.className = 'timeline__item reveal';
+
+                const node = document.createElement('span');
+                node.className = 'timeline__node';
+                node.setAttribute('aria-hidden', 'true');
+
+                const card = document.createElement('div');
+                card.className = 'timeline__card glass';
+
+                const meta = document.createElement('p');
+                meta.className = 'timeline__meta';
+                // 4 个不换行空格，保证「YYYY-MM-DD    地点」格式不被折叠
+                meta.textContent = date + (place ? '\u00A0\u00A0\u00A0\u00A0' + place : '');
+
+                const titleEl = document.createElement('h3');
+                titleEl.className = 'timeline__title';
+                titleEl.textContent = title;
+
+                const textEl = document.createElement('p');
+                textEl.className = 'timeline__text';
+                textEl.textContent = text;
+
+                card.append(meta, titleEl, textEl);
+                item.append(node, card);
+                timelineList.appendChild(item);
+            });
+        } else {
+            historySection.hidden = true;
+        }
+    }
 
     // ---------- 打字机效果 ----------
     const typeTarget = $('typeText');
@@ -301,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(heart);
             heart.addEventListener('animationend', () => heart.remove());
         }
-        scrollToTarget((cfg.hero && cfg.hero.ctaTarget) || '#features');
+        scrollToTarget((cfg.hero && cfg.hero.ctaTarget) || '#history');
     });
 
     // ---------- 复制邮箱 + Toast ----------

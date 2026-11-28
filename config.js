@@ -49,7 +49,7 @@ window.SITE_CONFIG = {
     // 次按钮文字
     ctaContact: "联系我",
     // 主按钮点击后滚动到的目标（页内锚点）
-    ctaTarget: "#features"
+    ctaTarget: "#history"
   },
 
   // 关于我
@@ -61,6 +61,13 @@ window.SITE_CONFIG = {
     { icon: "🔬", title: "理科猫", desc: "物理化学第一的水平啦~" },
     { icon: '<img src="images/MC.png" alt="MC">', title: "MC", desc: "五年牢玩家，只玩生电喵~" },
     { icon: "🧋", title: "奶茶爱好者", desc: "蜜雪古茗最好喝喵~" },
+  ],
+
+  // 我的过去（时间轴，可增删；留空数组则整个板块隐藏）
+  timeline: [
+    { date: "2019-09-01", place: "浙江杭州", title: "第一次接触编程", text: "写下了人生中的第一行 Hello World，从此打开了新世界的大门。" },
+    { date: "2022-06-15", place: "浙江杭州", title: "第一次上线网站", text: "把自己的第一个网页发布到互联网上，收获了满满的成就感。" },
+    { date: "2024-09-01", place: "浙江杭州", title: "新的开始", text: "在这里继续记录成长路上的每一个脚印。" }
   ],
 
   // 页脚版权
