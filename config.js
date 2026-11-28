@@ -55,12 +55,12 @@ window.SITE_CONFIG = {
   // 关于我
   about: "一个热爱设计与MC的初三牲，希望为你创造温暖的体验喵~  欢迎技术交流，也可以和你闲聊",
 
-  // 特色卡片（可增删）
+  // 特色卡片（可增删；link 为卡片跳转链接，留空则卡片不可点击）
   features: [ 
-    { icon: "☕", title: "设计开发", desc: "主攻前端开发，版开发~" },
-    { icon: "🔬", title: "理科猫", desc: "物理化学第一的水平啦~" },
-    { icon: '<img src="images/MC.png" alt="MC">', title: "MC", desc: "五年牢玩家，只玩生电喵~" },
-    { icon: "🧋", title: "奶茶爱好者", desc: "蜜雪古茗最好喝喵~" },
+    { icon: "☕", title: "设计开发", desc: "主攻前端开发，版开发~", link: "https://github.com/Lxh-57" },
+    { icon: "🔬", title: "理科猫", desc: "物理化学第一的水平啦~", link: "" },
+    { icon: '<img src="images/MC.png" alt="MC">', title: "MC", desc: "五年牢玩家，只玩生电喵~", link: "https://www.minecraft.net/" },
+    { icon: "🧋", title: "奶茶爱好者", desc: "蜜雪古茗最好喝喵~", link: "https://www.mxbc.com/" },
   ],
 
   // 我的过去（时间轴，可增删；留空数组则整个板块隐藏）

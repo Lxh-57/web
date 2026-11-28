@@ -463,6 +463,13 @@ body::after {
     box-shadow: var(--shadow-hover);
 }
 
+/* 链接形态的卡片：与普通卡片外观完全一致（去下划线/继承颜色/块级） */
+a.feature-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
 .feature-card__icon {
     width: 68px;
     height: 68px;

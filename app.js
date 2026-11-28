@@ -97,15 +97,19 @@ document.addEventListener('DOMContentLoaded', () => {
         .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
         .join('');
 
-    // 特色卡片
+    // 特色卡片（配置 link 后整卡变为链接，新窗口打开）
     const features = cfg.features || [];
     $('featuresGrid').innerHTML = features
-        .map((f) => `
-            <article class="glass feature-card reveal">
+        .map((f) => {
+            const link = f.link ? String(f.link).trim() : '';
+            const inner = `
                 <div class="feature-card__icon" aria-hidden="true">${f.icon || '✨'}</div>
                 <h3 class="feature-card__title">${f.title}</h3>
-                <p class="feature-card__desc">${f.desc}</p>
-            </article>`)
+                <p class="feature-card__desc">${f.desc}</p>`;
+            return link
+                ? `<a class="glass feature-card reveal" href="${link}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                : `<article class="glass feature-card reveal">${inner}</article>`;
+        })
         .join('');
 
     // 我的过去（时间轴；未配置则隐藏整个板块）
