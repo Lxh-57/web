@@ -195,6 +195,61 @@ body::after {
     gap: 10px;
 }
 
+/* 语言切换开关：三段胶囊 + 渐变滑块 */
+.lang-switch {
+    position: relative;
+    display: flex;
+    padding: 3px;
+    gap: 2px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.lang-switch__slider {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    border-radius: 999px;
+    background: var(--gradient);
+    box-shadow: 0 4px 14px rgba(183, 140, 240, 0.35);
+    transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+    pointer-events: none;
+}
+
+html[data-lang="en"] .lang-switch__slider { transform: translateX(100%); }
+html[data-lang="ja"] .lang-switch__slider { transform: translateX(200%); }
+
+.lang-switch__option {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    padding: 5px 0;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.lang-switch__option:hover {
+    color: var(--text);
+}
+
+html[data-lang="zh"] .lang-switch__option[data-lang="zh"],
+html[data-lang="en"] .lang-switch__option[data-lang="en"],
+html[data-lang="ja"] .lang-switch__option[data-lang="ja"] {
+    color: #fff;
+}
+
 .theme-toggle {
     width: 42px;
     height: 42px;
@@ -722,6 +777,24 @@ a.feature-card {
    ========================================================== */
 @media (max-width: 768px) {
     .navbar__burger { display: flex; }
+
+    .navbar__inner { gap: 8px; }
+
+    /* 语言切换后 logo 可能变长（如日文），允许其收缩省略，保证右侧按钮不溢出 */
+    .navbar__logo {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .navbar__actions { flex-shrink: 0; }
+
+    .lang-switch__option {
+        width: 30px;
+        padding: 4px 0;
+        font-size: 0.78rem;
+    }
 
     .navbar__menu {
         position: fixed;

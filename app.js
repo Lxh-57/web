@@ -1,165 +1,44 @@
 // ==========================================================
 //  网站交互逻辑 —— 内容来自 config.js，无需在此修改文案
+//  支持中 / 英 / 日三语切换，语言选择持久化
 // ==========================================================
 document.addEventListener('DOMContentLoaded', () => {
-    const cfg = window.SITE_CONFIG || {};
+    const SHARED = window.SITE_CONFIG || {};
+    const LANGUAGES = ['zh', 'en', 'ja'];
+    const LANG_LABELS = { zh: '中', en: 'EN', ja: '日' };
+    const LANG_ATTRS = { zh: 'zh-CN', en: 'en', ja: 'ja' };
     const $ = (id) => document.getElementById(id);
 
-    // ---------- 渲染静态内容 ----------
-    document.title = cfg.siteTitle || cfg.siteName || '个人主页';
-    $('navLogo').textContent = cfg.siteName || '';
-    $('heroGreeting').textContent = (cfg.hero && cfg.hero.greeting) || '';
-    $('heroTitle').textContent = (cfg.hero && cfg.hero.name) || '';
-    $('heroTagline').textContent = (cfg.hero && cfg.hero.tagline) || '';
-    $('ctaBtn').textContent = (cfg.hero && cfg.hero.ctaText) || '点我';
-    $('ctaContact').textContent = (cfg.hero && cfg.hero.ctaContact) || '联系我';
-    $('aboutText').textContent = cfg.about || '';
+    // ---------- 语言检测（手动选择 > 浏览器语言） ----------
+    let currentLang = (() => {
+        const saved = localStorage.getItem('lang');
+        if (saved && LANGUAGES.includes(saved)) return saved;
+        const nav = (navigator.language || '').toLowerCase();
+        return LANGUAGES.find((l) => nav.startsWith(l)) || 'zh';
+    })();
+    // 当前语言配置 = 共享字段 + 对应语言文案
+    const getCfg = () => ({ ...SHARED, ...((SHARED.text || {})[currentLang] || {}) });
 
-    // 头像
-    const avatarImg = $('avatarImg');
-    if (avatarImg) {
-        if (cfg.avatar) {
-            avatarImg.src = cfg.avatar;
-            const ownerName = cfg.author || (cfg.hero && cfg.hero.name) || '';
-            avatarImg.alt = ownerName ? `${ownerName}的头像` : '头像';
-        } else {
-            avatarImg.remove();
-        }
-    }
-    $('contactEmail').textContent = cfg.email || '';
-
-    // QQ 板块（未配置则隐藏）
-    const qqCard = $('qqCard');
-    const qq = cfg.qq ? String(cfg.qq).trim() : '';
-    if (qqCard) {
-        if (qq) {
-            $('contactQQ').textContent = qq;
-        } else {
-            qqCard.hidden = true;
-        }
-    }
-
-    // 我的 QQ 板块（未配置则隐藏）
-    const qqMsterCard = $('qqMsterCard');
-    const qqMster = cfg.qqMster ? String(cfg.qqMster).trim() : '';
-    if (qqMsterCard) {
-        if (qqMster) {
-            $('contactQQMster').textContent = qqMster;
-            // 标题下的说明小字（留空则不占位）
-            const noteEl = $('contactQQMsterNote');
-            if (noteEl) {
-                const note = cfg.qqMsterNote ? String(cfg.qqMsterNote).trim() : '';
-                noteEl.textContent = note;
-                noteEl.hidden = !note;
-            }
-        } else {
-            qqMsterCard.hidden = true;
-        }
-    }
-
-    // B 站板块（未配置则隐藏）
-    const biliCard = $('biliCard');
-    const bili = cfg.bilibili || {};
-    const biliUid = bili.uid ? String(bili.uid).trim() : '';
-    const biliName = bili.name ? String(bili.name).trim() : '';
-    if (biliCard) {
-        if (biliUid || biliName) {
-            $('contactBiliUid').textContent = biliUid ? `UID: ${biliUid}` : '';
-            const biliLink = $('contactBiliName');
-            biliLink.textContent = biliName || '我的 B 站主页';
-            biliLink.href = bili.url || (biliUid ? `https://space.bilibili.com/${biliUid}` : '#');
-        } else {
-            biliCard.hidden = true;
-        }
-    }
-
-    // 页脚 GitHub 仓库（未配置则隐藏）
-    const githubLink = $('footerGithub');
-    if (githubLink) {
-        const githubUrl = cfg.github ? String(cfg.github).trim() : '';
-        if (githubUrl) {
-            githubLink.href = githubUrl;
-        } else {
-            githubLink.hidden = true;
-        }
-    }
-
-    $('footerText').textContent = `${cfg.footer || ''} · © ${new Date().getFullYear()} ${cfg.author || ''}`;
-
-    // 导航菜单
-    const navItems = [
-        { label: '关于我', href: '#about' },
-        { label: '我的技能', href: '#features' },
-        { label: '我的过去', href: '#history' },
-        { label: '联系我', href: '#contact' }
-    ];
-    $('navMenu').innerHTML = navItems
-        .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
-        .join('');
-
-    // 特色卡片（配置 link 后整卡变为链接，新窗口打开）
-    const features = cfg.features || [];
-    $('featuresGrid').innerHTML = features
-        .map((f) => {
-            const link = f.link ? String(f.link).trim() : '';
-            const inner = `
-                <div class="feature-card__icon" aria-hidden="true">${f.icon || '✨'}</div>
-                <h3 class="feature-card__title">${f.title}</h3>
-                <p class="feature-card__desc">${f.desc}</p>`;
-            return link
-                ? `<a class="glass feature-card reveal" href="${link}" target="_blank" rel="noopener noreferrer">${inner}</a>`
-                : `<article class="glass feature-card reveal">${inner}</article>`;
-        })
-        .join('');
-
-    // 我的过去（时间轴；未配置则隐藏整个板块）
-    const timelineEntries = Array.isArray(cfg.timeline) ? cfg.timeline : [];
-    const historySection = $('history');
-    const timelineList = $('timelineList');
-    if (historySection && timelineList) {
-        if (timelineEntries.length) {
-            timelineEntries.forEach((ev) => {
-                const date = ev && ev.date ? String(ev.date).trim() : '';
-                const place = ev && ev.place ? String(ev.place).trim() : '';
-                const title = ev && ev.title ? String(ev.title) : '';
-                const text = ev && ev.text ? String(ev.text) : '';
-
-                const item = document.createElement('div');
-                item.className = 'timeline__item reveal';
-
-                const node = document.createElement('span');
-                node.className = 'timeline__node';
-                node.setAttribute('aria-hidden', 'true');
-
-                const card = document.createElement('div');
-                card.className = 'timeline__card glass';
-
-                const meta = document.createElement('p');
-                meta.className = 'timeline__meta';
-                // 4 个不换行空格，保证「YYYY-MM-DD    地点」格式不被折叠
-                meta.textContent = date + (place ? '\u00A0\u00A0\u00A0\u00A0' + place : '');
-
-                const titleEl = document.createElement('h3');
-                titleEl.className = 'timeline__title';
-                titleEl.textContent = title;
-
-                const textEl = document.createElement('p');
-                textEl.className = 'timeline__text';
-                textEl.textContent = text;
-
-                card.append(meta, titleEl, textEl);
-                item.append(node, card);
-                timelineList.appendChild(item);
-            });
-        } else {
-            historySection.hidden = true;
-        }
-    }
+    // ---------- 语言开关（三段胶囊滑块） ----------
+    const langSwitch = $('langSwitch');
+    langSwitch.innerHTML = [
+        '<span class="lang-switch__slider" aria-hidden="true"></span>',
+        ...LANGUAGES.map((l) => `<button type="button" class="lang-switch__option" data-lang="${l}">${LANG_LABELS[l]}</button>`)
+    ].join('');
+    langSwitch.addEventListener('click', (e) => {
+        const btn = e.target.closest('.lang-switch__option');
+        if (btn && btn.dataset.lang) setLanguage(btn.dataset.lang);
+    });
 
     // ---------- 打字机效果 ----------
     const typeTarget = $('typeText');
-    const texts = (cfg.hero && cfg.hero.typing) || [];
-    if (texts.length) {
+    let typeTimer = null;
+    const startTypewriter = (texts) => {
+        clearTimeout(typeTimer);
+        if (!texts || !texts.length) {
+            typeTarget.textContent = '';
+            return;
+        }
         let textIndex = 0, charIndex = 0, deleting = false;
         const tick = () => {
             const current = texts[textIndex];
@@ -174,29 +53,224 @@ document.addEventListener('DOMContentLoaded', () => {
                 textIndex = (textIndex + 1) % texts.length;
                 delay = 350;
             }
-            setTimeout(tick, delay);
+            typeTimer = setTimeout(tick, delay);
         };
         tick();
-    }
+    };
+
+    // ---------- 滚动渐入 ----------
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.15 }
+    );
+    const observeReveals = () => {
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    };
 
     // ---------- 主题切换（持久化 + 跟随系统） ----------
     const themeToggle = $('themeToggle');
+    let currentTheme = 'light';
     const applyTheme = (theme) => {
+        currentTheme = theme;
         document.documentElement.dataset.theme = theme;
-        const icon = theme === 'dark' ? '日' : '夜';
-        const label = theme === 'dark' ? '切换浅色模式' : '切换深色模式';
-        themeToggle.textContent = icon;
-        themeToggle.setAttribute('aria-label', label);
+        const ui = getCfg().ui || {};
+        themeToggle.textContent = theme === 'dark' ? '日' : '夜';
+        themeToggle.setAttribute('aria-label', theme === 'dark' ? (ui.themeToLight || '') : (ui.themeToDark || ''));
     };
     const toggleTheme = () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         localStorage.setItem('theme', next);
         applyTheme(next);
     };
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // ---------- 渲染全部内容（语言切换时重跑） ----------
+    const renderAll = () => {
+        const cfg = getCfg();
+        const hero = cfg.hero || {};
+        const ui = cfg.ui || {};
+
+        document.title = cfg.siteTitle || cfg.siteName || '个人主页';
+        $('navLogo').textContent = cfg.siteName || '';
+
+        $('heroGreeting').textContent = hero.greeting || '';
+        $('heroTitle').textContent = hero.name || '';
+        $('heroTagline').textContent = hero.tagline || '';
+        $('ctaBtn').textContent = hero.ctaText || '点我';
+        $('ctaContact').textContent = hero.ctaContact || '';
+        $('aboutText').textContent = cfg.about || '';
+
+        // 板块标题
+        const sec = cfg.section || {};
+        $('aboutTitle').textContent = sec.about || '';
+        $('featuresTitle').textContent = sec.features || '';
+        $('historyTitle').textContent = sec.history || '';
+        $('contactTitle').textContent = sec.contact || '';
+
+        // 头像
+        const avatarImg = $('avatarImg');
+        if (avatarImg && cfg.avatar) {
+            avatarImg.src = cfg.avatar;
+            const ownerName = cfg.author || hero.name || '';
+            avatarImg.alt = ownerName ? ownerName + (ui.avatarSuffix || '') : '';
+        }
+
+        // 联系卡标签与复制按钮
+        const labels = cfg.contact || {};
+        $('emailLabel').textContent = labels.email || '';
+        $('qqLabel').textContent = labels.qq || '';
+        $('biliLabel').textContent = labels.bili || '';
+        $('qqMsterLabel').textContent = labels.qqMster || '';
+        $('copyBtn').textContent = ui.copyEmail || '复制';
+        $('copyQQ').textContent = ui.copyQQ || '复制';
+        $('copyQQMster').textContent = ui.copyQQ || '复制';
+
+        // 邮箱
+        $('contactEmail').textContent = cfg.email || '';
+
+        // QQ 板块（未配置则隐藏）
+        const qq = cfg.qq ? String(cfg.qq).trim() : '';
+        const qqCard = $('qqCard');
+        qqCard.hidden = !qq;
+        if (qq) $('contactQQ').textContent = qq;
+
+        // 主人 QQ 板块（未配置则隐藏）
+        const qqMster = cfg.qqMster ? String(cfg.qqMster).trim() : '';
+        const qqMsterCard = $('qqMsterCard');
+        qqMsterCard.hidden = !qqMster;
+        if (qqMster) {
+            $('contactQQMster').textContent = qqMster;
+            const noteEl = $('contactQQMsterNote');
+            const note = cfg.qqMsterNote ? String(cfg.qqMsterNote).trim() : '';
+            noteEl.textContent = note;
+            noteEl.hidden = !note;
+        }
+
+        // B 站板块（未配置则隐藏）
+        const bili = cfg.bilibili || {};
+        const biliUid = bili.uid ? String(bili.uid).trim() : '';
+        const biliName = bili.name ? String(bili.name).trim() : '';
+        const biliCard = $('biliCard');
+        biliCard.hidden = !(biliUid || biliName);
+        if (biliUid || biliName) {
+            $('contactBiliUid').textContent = biliUid ? (ui.uidPrefix || 'UID: ') + biliUid : '';
+            const biliLink = $('contactBiliName');
+            biliLink.textContent = biliName || ui.biliFallback || '';
+            biliLink.href = bili.url || (biliUid ? `https://space.bilibili.com/${biliUid}` : '#');
+        }
+
+        // 页脚 GitHub 仓库（未配置则隐藏）
+        const githubLink = $('footerGithub');
+        const githubUrl = cfg.github ? String(cfg.github).trim() : '';
+        githubLink.hidden = !githubUrl;
+        if (githubUrl) githubLink.href = githubUrl;
+        $('githubText').textContent = ui.githubText || '';
+        $('footerText').textContent = `${cfg.footer || ''} · © ${new Date().getFullYear()} ${cfg.author || ''}`;
+
+        // 导航菜单
+        const nav = cfg.nav || {};
+        const navItems = [
+            { label: nav.about, href: '#about' },
+            { label: nav.features, href: '#features' },
+            { label: nav.history, href: '#history' },
+            { label: nav.contact, href: '#contact' }
+        ];
+        $('navMenu').innerHTML = navItems
+            .map((item) => `<li><a href="${item.href}">${item.label}</a></li>`)
+            .join('');
+
+        // 特色卡片（配置 link 后整卡变为链接，新窗口打开）
+        const features = cfg.features || [];
+        $('featuresGrid').innerHTML = features
+            .map((f) => {
+                const link = f.link ? String(f.link).trim() : '';
+                const inner = `
+                    <div class="feature-card__icon" aria-hidden="true">${f.icon || '✨'}</div>
+                    <h3 class="feature-card__title">${f.title}</h3>
+                    <p class="feature-card__desc">${f.desc}</p>`;
+                return link
+                    ? `<a class="glass feature-card reveal" href="${link}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+                    : `<article class="glass feature-card reveal">${inner}</article>`;
+            })
+            .join('');
+
+        // 我的过去（时间轴；未配置则隐藏整个板块）
+        const timelineEntries = Array.isArray(cfg.timeline) ? cfg.timeline : [];
+        const historySection = $('history');
+        const timelineList = $('timelineList');
+        historySection.hidden = !timelineEntries.length;
+        timelineList.innerHTML = '';
+        timelineEntries.forEach((ev) => {
+            const date = ev && ev.date ? String(ev.date).trim() : '';
+            const place = ev && ev.place ? String(ev.place).trim() : '';
+            const title = ev && ev.title ? String(ev.title) : '';
+            const text = ev && ev.text ? String(ev.text) : '';
+
+            const item = document.createElement('div');
+            item.className = 'timeline__item reveal';
+
+            const node = document.createElement('span');
+            node.className = 'timeline__node';
+            node.setAttribute('aria-hidden', 'true');
+
+            const card = document.createElement('div');
+            card.className = 'timeline__card glass';
+
+            const meta = document.createElement('p');
+            meta.className = 'timeline__meta';
+            // 4 个不换行空格，保证「YYYY-MM-DD    地点」格式不被折叠
+            meta.textContent = date + (place ? '\u00A0\u00A0\u00A0\u00A0' + place : '');
+
+            const titleEl = document.createElement('h3');
+            titleEl.className = 'timeline__title';
+            titleEl.textContent = title;
+
+            const textEl = document.createElement('p');
+            textEl.className = 'timeline__text';
+            textEl.textContent = text;
+
+            card.append(meta, titleEl, textEl);
+            item.append(node, card);
+            timelineList.appendChild(item);
+        });
+
+        // 辅助 aria
+        $('scrollHint').setAttribute('aria-label', ui.scrollHint || '');
+        $('menuToggle').setAttribute('aria-label', ui.openMenu || '');
+        langSwitch.setAttribute('aria-label', ui.langSwitch || '');
+
+        // 主题按钮 aria 随语言刷新
+        applyTheme(currentTheme);
+
+        // 打字机重启 + 重新观察渐入元素
+        startTypewriter(hero.typing);
+        observeReveals();
+    };
+
+    // ---------- 语言切换 ----------
+    const setLanguage = (lang) => {
+        if (!LANGUAGES.includes(lang) || lang === currentLang) return;
+        currentLang = lang;
+        localStorage.setItem('lang', lang);
+        document.documentElement.lang = LANG_ATTRS[lang];
+        document.documentElement.dataset.lang = lang;
+        renderAll();
+    };
+
+    // ---------- 初始化 ----------
+    document.documentElement.lang = LANG_ATTRS[currentLang];
+    document.documentElement.dataset.lang = currentLang;
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-    themeToggle.addEventListener('click', toggleTheme);
+    renderAll();
 
     // ---------- 导航栏滚动效果 ----------
     const navbar = $('navbar');
@@ -218,20 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
     navMenu.addEventListener('click', (e) => {
         if (e.target.tagName === 'A') closeMenu();
     });
-
-    // ---------- 滚动渐入 ----------
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.15 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
     // ---------- 缓动滚动（不依赖浏览器原生 smooth，系统禁用动效时同样生效） ----------
     const navbarHeight = () => {
@@ -350,10 +410,10 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(heart);
             heart.addEventListener('animationend', () => heart.remove());
         }
-        scrollToTarget((cfg.hero && cfg.hero.ctaTarget) || '#history');
+        scrollToTarget((getCfg().hero && getCfg().hero.ctaTarget) || '#history');
     });
 
-    // ---------- 复制邮箱 + Toast ----------
+    // ---------- 复制 + Toast ----------
     const toast = $('toast');
     let toastTimer;
     const showToast = (msg) => {
@@ -380,12 +440,16 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(successMsg);
         }
     };
-    const copyEmail = () => copyText(cfg.email, '✅ 邮箱已复制到剪贴板');
+    const copyEmail = () => copyText(getCfg().email, (getCfg().toast || {}).email || '✅ 已复制');
     $('copyBtn').addEventListener('click', copyEmail);
 
-    const copyQQBtn = $('copyQQ');
-    if (copyQQBtn) copyQQBtn.addEventListener('click', () => copyText(qq, '✅ QQ 号已复制到剪贴板'));
+    $('copyQQ').addEventListener('click', () => {
+        const qq = getCfg().qq ? String(getCfg().qq).trim() : '';
+        copyText(qq, (getCfg().toast || {}).qq || '✅ 已复制');
+    });
 
-    const copyQQMsterBtn = $('copyQQMster');
-    if (copyQQMsterBtn) copyQQMsterBtn.addEventListener('click', () => copyText(qqMster, '✅ QQ 号已复制到剪贴板'));
+    $('copyQQMster').addEventListener('click', () => {
+        const qqMster = getCfg().qqMster ? String(getCfg().qqMster).trim() : '';
+        copyText(qqMster, (getCfg().toast || {}).qq || '✅ 已复制');
+    });
 });
