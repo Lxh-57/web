@@ -14,7 +14,58 @@ document.addEventListener('DOMContentLoaded', () => {
     $('ctaBtn').textContent = (cfg.hero && cfg.hero.ctaText) || '点我';
     $('ctaContact').textContent = (cfg.hero && cfg.hero.ctaContact) || '联系我';
     $('aboutText').textContent = cfg.about || '';
+
+    // 头像
+    const avatarImg = $('avatarImg');
+    if (avatarImg) {
+        if (cfg.avatar) {
+            avatarImg.src = cfg.avatar;
+            const ownerName = cfg.author || (cfg.hero && cfg.hero.name) || '';
+            avatarImg.alt = ownerName ? `${ownerName}的头像` : '头像';
+        } else {
+            avatarImg.remove();
+        }
+    }
     $('contactEmail').textContent = cfg.email || '';
+
+    // QQ 板块（未配置则隐藏）
+    const qqCard = $('qqCard');
+    const qq = cfg.qq ? String(cfg.qq).trim() : '';
+    if (qqCard) {
+        if (qq) {
+            $('contactQQ').textContent = qq;
+        } else {
+            qqCard.hidden = true;
+        }
+    }
+
+    // B 站板块（未配置则隐藏）
+    const biliCard = $('biliCard');
+    const bili = cfg.bilibili || {};
+    const biliUid = bili.uid ? String(bili.uid).trim() : '';
+    const biliName = bili.name ? String(bili.name).trim() : '';
+    if (biliCard) {
+        if (biliUid || biliName) {
+            $('contactBiliUid').textContent = biliUid ? `UID: ${biliUid}` : '';
+            const biliLink = $('contactBiliName');
+            biliLink.textContent = biliName || '我的 B 站主页';
+            biliLink.href = bili.url || (biliUid ? `https://space.bilibili.com/${biliUid}` : '#');
+        } else {
+            biliCard.hidden = true;
+        }
+    }
+
+    // 页脚 GitHub 仓库（未配置则隐藏）
+    const githubLink = $('footerGithub');
+    if (githubLink) {
+        const githubUrl = cfg.github ? String(cfg.github).trim() : '';
+        if (githubUrl) {
+            githubLink.href = githubUrl;
+        } else {
+            githubLink.hidden = true;
+        }
+    }
+
     $('footerText').textContent = `${cfg.footer || ''} · © ${new Date().getFullYear()} ${cfg.author || ''}`;
 
     // 导航菜单
@@ -66,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const quickThemeIcon = $('quickThemeIcon');
     const applyTheme = (theme) => {
         document.documentElement.dataset.theme = theme;
-        const icon = theme === 'dark' ? '☀️' : '🌙';
+        const icon = theme === 'dark' ? '日' : '夜';
         const label = theme === 'dark' ? '切换浅色模式' : '切换深色模式';
         themeToggle.textContent = icon;
         themeToggle.setAttribute('aria-label', label);
@@ -119,7 +170,110 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-    // ---------- CTA 点击：爱心粒子 ----------
+    // ---------- 缓动滚动（不依赖浏览器原生 smooth，系统禁用动效时同样生效） ----------
+    const navbarHeight = () => {
+        const nav = $('navbar');
+        return nav ? nav.offsetHeight : 0;
+    };
+    let scrollAnimationId = null;
+    let settleToken = 0;
+
+    const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const cancelScrollAnimation = () => {
+        if (scrollAnimationId !== null) {
+            cancelAnimationFrame(scrollAnimationId);
+            scrollAnimationId = null;
+        }
+    };
+
+    const smoothScrollTo = (targetY, duration = 700, onDone) => {
+        cancelScrollAnimation();
+        const startY = window.scrollY;
+        const distance = targetY - startY;
+        if (Math.abs(distance) < 2) {
+            if (onDone) onDone();
+            return;
+        }
+        const startTime = performance.now();
+
+        const step = (now) => {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const y = startY + distance * easeInOutCubic(progress);
+            window.scrollTo({ top: y, behavior: 'instant' });
+            if (progress < 1) {
+                scrollAnimationId = requestAnimationFrame(step);
+            } else {
+                scrollAnimationId = null;
+                if (onDone) onDone();
+            }
+        };
+        scrollAnimationId = requestAnimationFrame(step);
+    };
+
+    const scrollToTarget = (selector) => {
+        const target = typeof selector === 'string' ? document.querySelector(selector) : selector;
+        if (!target) return false;
+        // 目标位置要减去固定导航栏高度，避免区块标题被遮挡
+        const computeTop = () =>
+            Math.max(0, target.getBoundingClientRect().top + window.scrollY - navbarHeight() - 8);
+        const distance = Math.abs(computeTop() - window.scrollY);
+        const duration = Math.min(900, Math.max(500, distance * 0.6));
+
+        smoothScrollTo(computeTop(), duration, () => {
+            // 导航栏 padding 有 0.3s 过渡，高度会变化；在几个时间点重新校正到最终位置
+            const token = ++settleToken;
+            [60, 200, 380].forEach((delay) => {
+                setTimeout(() => {
+                    if (token !== settleToken || scrollAnimationId !== null) return;
+                    const corrected = computeTop();
+                    if (Math.abs(corrected - window.scrollY) > 1) {
+                        window.scrollTo({ top: corrected, behavior: 'instant' });
+                    }
+                }, delay);
+            });
+        });
+        return true;
+    };
+
+    // 用户主动滚动时立即中断动画，避免"抢滚动"
+    ['wheel', 'touchstart', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, () => {
+            cancelScrollAnimation();
+            settleToken++;
+        }, { passive: true });
+    });
+
+    // 接管所有页内锚点跳转
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+        e.preventDefault();
+        scrollToTarget(hash);
+        try {
+            history.pushState(null, '', hash);
+        } catch {
+            // file:// 等不透明来源环境下 pushState 不可用，忽略即可
+        }
+    });
+
+    // 带 hash 首次打开时直接定位（不做动画）
+    if (location.hash) {
+        const initial = document.querySelector(location.hash);
+        if (initial) {
+            requestAnimationFrame(() => {
+                const top = initial.getBoundingClientRect().top + window.scrollY - navbarHeight() - 8;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+            });
+        }
+    }
+
+    // ---------- CTA 点击：爱心粒子 + 滚动到指定区块 ----------
     const heartEmojis = ['💖', '💕', '💗', '✨', '💜'];
     $('ctaBtn').addEventListener('click', (e) => {
         for (let i = 0; i < 14; i++) {
@@ -133,6 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(heart);
             heart.addEventListener('animationend', () => heart.remove());
         }
+        scrollToTarget((cfg.hero && cfg.hero.ctaTarget) || '#features');
     });
 
     // ---------- 复制邮箱 + Toast ----------
@@ -144,24 +299,29 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
     };
-    const copyEmail = async () => {
-        const email = cfg.email || '';
-        if (!email) return;
+    // 通用复制：优先 Clipboard API，失败时降级到 execCommand
+    const copyText = async (text, successMsg) => {
+        const value = (text || '').trim();
+        if (!value) return;
         try {
-            await navigator.clipboard.writeText(email);
-            showToast('✅ 邮箱已复制到剪贴板');
+            await navigator.clipboard.writeText(value);
+            showToast(successMsg);
         } catch {
             // 剪贴板不可用时的降级方案
             const input = document.createElement('input');
-            input.value = email;
+            input.value = value;
             document.body.appendChild(input);
             input.select();
             document.execCommand('copy');
             input.remove();
-            showToast('✅ 邮箱已复制到剪贴板');
+            showToast(successMsg);
         }
     };
+    const copyEmail = () => copyText(cfg.email, '✅ 邮箱已复制到剪贴板');
     $('copyBtn').addEventListener('click', copyEmail);
     const quickCopyBtn = $('quickCopy');
     if (quickCopyBtn) quickCopyBtn.addEventListener('click', copyEmail);
+
+    const copyQQBtn = $('copyQQ');
+    if (copyQQBtn) copyQQBtn.addEventListener('click', () => copyText(qq, '✅ QQ 号已复制到剪贴板'));
 });
