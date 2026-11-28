@@ -39,6 +39,17 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // 我的 QQ 板块（未配置则隐藏）
+    const qqMsterCard = $('qqMsterCard');
+    const qqMster = cfg.qqMster ? String(cfg.qqMster).trim() : '';
+    if (qqMsterCard) {
+        if (qqMster) {
+            $('contactQQMster').textContent = qqMster;
+        } else {
+            qqMsterCard.hidden = true;
+        }
+    }
+
     // B 站板块（未配置则隐藏）
     const biliCard = $('biliCard');
     const bili = cfg.bilibili || {};
@@ -324,4 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const copyQQBtn = $('copyQQ');
     if (copyQQBtn) copyQQBtn.addEventListener('click', () => copyText(qq, '✅ QQ 号已复制到剪贴板'));
+
+    const copyQQMsterBtn = $('copyQQMster');
+    if (copyQQMsterBtn) copyQQMsterBtn.addEventListener('click', () => copyText(qqMster, '✅ QQ 号已复制到剪贴板'));
 });

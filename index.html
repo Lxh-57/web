@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小星的空间 | 个人主页</title>
+    <title>个人主页</title>
     <!-- 引入外部 CSS 文件 -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,7 @@
     <!-- 导航栏 -->
     <nav class="navbar" id="navbar">
         <div class="container navbar__inner">
-            <a href="#hero" class="navbar__logo" id="navLogo">小星的空间</a>
+            <a href="#hero" class="navbar__logo" id="navLogo">空间</a>
             <ul class="navbar__menu" id="navMenu"></ul>
             <div class="navbar__actions">
                 <button class="theme-toggle" id="themeToggle" aria-label="切换深色模式">🌙</button>
@@ -98,6 +98,13 @@
                         <p class="contact__label">B 站</p>
                         <p class="contact__uid" id="contactBiliUid"></p>
                         <a class="btn btn--primary contact__name" id="contactBiliName" href="#" target="_blank" rel="noopener noreferrer"></a>
+                    </div>
+
+                    <!-- 我的 QQ -->
+                    <div class="glass contact reveal" id="qqMsterCard">
+                        <p class="contact__label">我的 QQ</p>
+                        <p class="contact__email" id="contactQQMster"></p>
+                        <button class="btn btn--primary" id="copyQQMster">复制 QQ</button>
                     </div>
                 </div>
             </div>
