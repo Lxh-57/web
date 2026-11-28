@@ -591,22 +591,10 @@ body::after {
     word-break: break-all;
 }
 
-/* B 站昵称：与邮箱同字号，可点击跳转 */
+/* B 站昵称是链接（<a>）而非 button，
+   需归一 line-height，才能与「复制 QQ」按钮高度完全一致 */
 .contact__name {
-    display: inline-block;
-    font-size: 1.25rem;
-    font-weight: 700;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-decoration: none;
-    transition: opacity var(--transition), transform var(--transition);
-}
-
-.contact__name:hover {
-    opacity: 0.8;
-    transform: translateY(-2px);
+    line-height: normal;
 }
 
 /* ==========================================================

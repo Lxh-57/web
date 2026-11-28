@@ -18,13 +18,13 @@ window.SITE_CONFIG = {
   email: "lxh_57@163.com",
 
   // QQ 号（联系区「QQ」板块，留空则不显示该板块）
-  qq: "123456789",
+  qq: "1080666418",
 
   // B 站（联系区「B 站」板块，留空则不显示该板块）
   bilibili: {
-    uid: "123456789",
+    uid: "3546852225977313",
     name: "镧系狐",
-    url: "https://space.bilibili.com/123456789"
+    url: "https://space.bilibili.com/3546852225977313"
   },
 
   // GitHub 仓库地址（页脚显示，留空则不显示）
