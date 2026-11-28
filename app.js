@@ -45,6 +45,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (qqMsterCard) {
         if (qqMster) {
             $('contactQQMster').textContent = qqMster;
+            // 标题下的说明小字（留空则不占位）
+            const noteEl = $('contactQQMsterNote');
+            if (noteEl) {
+                const note = cfg.qqMsterNote ? String(cfg.qqMsterNote).trim() : '';
+                noteEl.textContent = note;
+                noteEl.hidden = !note;
+            }
         } else {
             qqMsterCard.hidden = true;
         }
