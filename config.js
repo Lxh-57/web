@@ -41,11 +41,11 @@ window.SITE_CONFIG = {
     greeting: "你好呀，我是",
     name: "镧系狐",
     // 打字机循环播放的文案
-    typing: ["程序开发", "理科猫", "初中牲", "奶茶爱好者", "三体", "MC", "摄影"],
+    typing: ["程序开发", "理科猫", "初中牲", "奶茶爱好者", "三体", "MC", "蔚蓝档案", "摄影"],
     // 一句自我介绍
-    tagline: "实事求是，坚持真理。",
+    tagline: "实事求是，坚持真理。一只在周期表57位的狐狸~",
     // 主按钮文字
-    ctaText: "从这里认识我",
+    ctaText: "认识我",
     // 次按钮文字
     ctaContact: "联系我",
     // 主按钮点击后滚动到的目标（页内锚点）
@@ -53,14 +53,14 @@ window.SITE_CONFIG = {
   },
 
   // 关于我
-  about: "一个热爱设计与MC的初三牲，希望为你创造温暖的体验喵~  欢迎技术交流，也可以和你闲聊",
+  about: '一个热爱设计与BA的初三牲，也是furry控，希望为你创造新奇或是温暖的体验;欢迎技术交流，也可以与你闲聊',
 
   // 特色卡片（可增删；link 为卡片跳转链接，留空则卡片不可点击）
   features: [ 
     { icon: "☕", title: "设计开发", desc: "主攻前端开发，版开发~", link: "https://github.com/Lxh-57" },
-    { icon: "🔬", title: "理科猫", desc: "物理化学第一的水平啦~", link: "" },
+    { icon: "🔬", title: "理科猫", desc: "物理化学第一的水平啦~", link: "https://www.science.org/" },
+    { icon: '<img src="images/BA.png" alt="BA">', title: "BA", desc: "蔚蓝档案好玩喵~", link: "https://arona.icu/main" },
     { icon: '<img src="images/MC.png" alt="MC">', title: "MC", desc: "五年牢玩家，只玩生电喵~", link: "https://www.minecraft.net/" },
-    { icon: "🧋", title: "奶茶爱好者", desc: "蜜雪古茗最好喝喵~", link: "https://www.mxbc.com/" },
   ],
 
   // 我的过去（时间轴，可增删；留空数组则整个板块隐藏）
