@@ -29,6 +29,7 @@
     /* 阴影 / 圆角 / 过渡 */
     --shadow: 0 12px 40px rgba(183, 140, 240, 0.18);
     --shadow-hover: 0 18px 50px rgba(255, 127, 192, 0.28);
+    --deco-shadow: drop-shadow(0 6px 12px rgba(120, 90, 170, 0.08));
     --radius: 20px;
     --radius-sm: 14px;
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -47,6 +48,7 @@
     --border: rgba(255, 255, 255, 0.14);
     --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
     --shadow-hover: 0 18px 50px rgba(0, 0, 0, 0.5);
+    --deco-shadow: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
 }
 
 /* ==========================================================
@@ -301,6 +303,7 @@ html[data-lang="ja"] .lang-switch__option[data-lang="ja"] {
    Hero 首屏
    ========================================================== */
 .hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -308,6 +311,112 @@ html[data-lang="ja"] .lang-switch__option[data-lang="ja"] {
     min-height: 100vh;
     padding: 120px 0 80px;
     text-align: center;
+    overflow: hidden;
+}
+
+.hero__inner {
+    position: relative;
+    z-index: 2;
+}
+
+/* 首屏人物装饰：贴底摆放，仅做视觉点缀 */
+.hero__deco {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero__deco-img {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    height: clamp(320px, 52vh, 600px);
+    opacity: 0.68;
+    filter: var(--deco-shadow);
+    animation: hero-deco-float 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+.hero__deco-img--arona {
+    left: clamp(24px, 6vw, 120px);
+}
+
+.hero__deco-img--steve {
+    right: clamp(24px, 6vw, 120px);
+    height: clamp(260px, 44vh, 500px);
+    animation-delay: -3.5s;
+}
+
+@keyframes hero-deco-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 缺口变窄时：缩小人物，并向文字一侧渐隐，避免压住内容 */
+@media (max-width: 1200px) {
+    .hero__deco-img {
+        height: clamp(260px, 40vh, 460px);
+        opacity: 0.62;
+    }
+
+    .hero__deco-img--steve { height: clamp(220px, 34vh, 390px); }
+
+    .hero__deco-img--arona {
+        left: clamp(24px, 8vw, 100px);
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 55%, rgba(0, 0, 0, 0.75) 78%, rgba(0, 0, 0, 0.55) 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 55%, rgba(0, 0, 0, 0.75) 78%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .hero__deco-img--steve {
+        right: clamp(24px, 8vw, 100px);
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 55%, rgba(0, 0, 0, 0.75) 78%, rgba(0, 0, 0, 0.55) 100%);
+        mask-image: linear-gradient(to left, #000 0%, #000 55%, rgba(0, 0, 0, 0.75) 78%, rgba(0, 0, 0, 0.55) 100%);
+    }
+}
+
+@media (max-width: 900px) {
+    .hero__deco-img {
+        height: clamp(210px, 34vh, 370px);
+        opacity: 0.52;
+    }
+
+    .hero__deco-img--steve { height: clamp(180px, 30vh, 320px); }
+
+    .hero__deco-img--arona {
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 45%, rgba(0, 0, 0, 0.8) 75%, rgba(0, 0, 0, 0.6) 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 45%, rgba(0, 0, 0, 0.8) 75%, rgba(0, 0, 0, 0.6) 100%);
+    }
+
+    .hero__deco-img--steve {
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 45%, rgba(0, 0, 0, 0.8) 75%, rgba(0, 0, 0, 0.6) 100%);
+        mask-image: linear-gradient(to left, #000 0%, #000 45%, rgba(0, 0, 0, 0.8) 75%, rgba(0, 0, 0, 0.6) 100%);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero__deco-img {
+        height: clamp(180px, 28vh, 280px);
+        opacity: 0.45;
+    }
+
+    .hero__deco-img--steve { height: clamp(155px, 24vh, 240px); }
+
+    .hero__deco-img--arona {
+        left: clamp(20px, 8vw, 56px);
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
+    }
+
+    .hero__deco-img--steve {
+        right: clamp(20px, 8vw, 56px);
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
+        mask-image: linear-gradient(to left, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__deco-img { animation: none; }
 }
 
 .hero__greeting {
