@@ -132,14 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---------- 主题切换（持久化 + 跟随系统） ----------
     const themeToggle = $('themeToggle');
-    const quickThemeIcon = $('quickThemeIcon');
     const applyTheme = (theme) => {
         document.documentElement.dataset.theme = theme;
         const icon = theme === 'dark' ? '日' : '夜';
         const label = theme === 'dark' ? '切换浅色模式' : '切换深色模式';
         themeToggle.textContent = icon;
         themeToggle.setAttribute('aria-label', label);
-        if (quickThemeIcon) quickThemeIcon.textContent = icon;
     };
     const toggleTheme = () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -150,8 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
     themeToggle.addEventListener('click', toggleTheme);
-    const quickThemeBtn = $('quickTheme');
-    if (quickThemeBtn) quickThemeBtn.addEventListener('click', toggleTheme);
 
     // ---------- 导航栏滚动效果 ----------
     const navbar = $('navbar');
@@ -292,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ---------- CTA 点击：爱心粒子 + 滚动到指定区块 ----------
-    const heartEmojis = ['💖', '💕', '💗', '✨', '💜'];
+    const heartEmojis = ['zako', '💕', '💗', '🌟', '✨'];
     $('ctaBtn').addEventListener('click', (e) => {
         for (let i = 0; i < 14; i++) {
             const heart = document.createElement('span');
@@ -337,8 +333,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const copyEmail = () => copyText(cfg.email, '✅ 邮箱已复制到剪贴板');
     $('copyBtn').addEventListener('click', copyEmail);
-    const quickCopyBtn = $('quickCopy');
-    if (quickCopyBtn) quickCopyBtn.addEventListener('click', copyEmail);
 
     const copyQQBtn = $('copyQQ');
     if (copyQQBtn) copyQQBtn.addEventListener('click', () => copyText(qq, '✅ QQ 号已复制到剪贴板'));

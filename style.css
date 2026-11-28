@@ -199,13 +199,14 @@ body::after {
     width: 42px;
     height: 42px;
     font-size: 1.2rem;
+    color: var(--text-soft);
     border: 1px solid var(--border);
     border-radius: 50%;
     background: var(--glass);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition);
+    transition: transform var(--transition), box-shadow var(--transition), color var(--transition);
 }
 
 .theme-toggle:hover {
@@ -348,61 +349,6 @@ body::after {
 .btn--ghost:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow);
-}
-
-/* ==========================================================
-   竖屏快捷触点（两个底部触控按钮）
-   ========================================================== */
-.hero__quick {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-}
-
-.quick-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    background: none;
-    border: none;
-    font-family: inherit;
-    cursor: pointer;
-    color: var(--text-soft);
-    transition: transform var(--transition), color var(--transition);
-}
-
-.quick-btn:hover {
-    transform: translateY(-4px);
-    color: var(--text);
-}
-
-.quick-btn__icon {
-    width: 58px;
-    height: 58px;
-    display: grid;
-    place-items: center;
-    font-size: 1.5rem;
-    background: var(--glass);
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: var(--shadow);
-    transition: box-shadow var(--transition), transform var(--transition);
-}
-
-.quick-btn:hover .quick-btn__icon {
-    box-shadow: var(--shadow-hover);
-}
-
-.quick-btn:active .quick-btn__icon {
-    transform: scale(0.9);
-}
-
-.quick-btn__label {
-    font-size: 0.8rem;
 }
 
 /* 向下滚动提示 */
@@ -732,31 +678,4 @@ body::after {
 
 body {
     animation: page-in 0.7s ease both;
-}
-
-/* ==========================================================
-   竖屏模式：底部快捷触点替代滚动提示，填充留白
-   ========================================================== */
-@media (orientation: portrait) {
-    .hero {
-        padding-bottom: 104px;
-    }
-
-    .hero__inner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        align-self: stretch;
-        flex: 1;
-        justify-content: center;
-    }
-
-    .hero__quick {
-        display: flex;
-        margin-top: auto;
-    }
-
-    .scroll-hint {
-        display: none;
-    }
 }
