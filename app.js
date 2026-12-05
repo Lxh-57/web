@@ -1,20 +1,27 @@
 // ==========================================================
 //  网站交互逻辑 —— 内容来自 config.js，无需在此修改文案
-//  支持中 / 英 / 日三语切换，语言选择持久化
+//  支持简中 / 繁中 / 英文三语切换，语言选择持久化
 // ==========================================================
 document.addEventListener('DOMContentLoaded', () => {
     const SHARED = window.SITE_CONFIG || {};
-    const LANGUAGES = ['zh', 'en', 'ja'];
-    const LANG_LABELS = { zh: '中', en: 'EN', ja: '日' };
-    const LANG_ATTRS = { zh: 'zh-CN', en: 'en', ja: 'ja' };
+    const LANGUAGES = ['zh', 'zhHant', 'en'];
+    const LANG_LABELS = { zh: '简', zhHant: '繁', en: 'EN' };
+    const LANG_ATTRS = { zh: 'zh-CN', zhHant: 'zh-Hant', en: 'en' };
     const $ = (id) => document.getElementById(id);
 
     // ---------- 语言检测（手动选择 > 浏览器语言） ----------
+    const detectLanguage = () => {
+        const nav = (navigator.language || '').toLowerCase();
+        if (nav.startsWith('zh')) {
+            // zh-TW / zh-HK / zh-MO / zh-Hant 视为繁体
+            return /hant|tw|hk|mo/.test(nav) ? 'zhHant' : 'zh';
+        }
+        return nav.startsWith('en') ? 'en' : 'zh';
+    };
     let currentLang = (() => {
         const saved = localStorage.getItem('lang');
         if (saved && LANGUAGES.includes(saved)) return saved;
-        const nav = (navigator.language || '').toLowerCase();
-        return LANGUAGES.find((l) => nav.startsWith(l)) || 'zh';
+        return detectLanguage();
     })();
     // 当前语言配置 = 共享字段 + 对应语言文案
     const getCfg = () => ({ ...SHARED, ...((SHARED.text || {})[currentLang] || {}) });

@@ -223,8 +223,8 @@ body::after {
     pointer-events: none;
 }
 
-html[data-lang="en"] .lang-switch__slider { transform: translateX(100%); }
-html[data-lang="ja"] .lang-switch__slider { transform: translateX(200%); }
+html[data-lang="zhHant"] .lang-switch__slider { transform: translateX(100%); }
+html[data-lang="en"] .lang-switch__slider { transform: translateX(200%); }
 
 .lang-switch__option {
     position: relative;
@@ -247,8 +247,8 @@ html[data-lang="ja"] .lang-switch__slider { transform: translateX(200%); }
 }
 
 html[data-lang="zh"] .lang-switch__option[data-lang="zh"],
-html[data-lang="en"] .lang-switch__option[data-lang="en"],
-html[data-lang="ja"] .lang-switch__option[data-lang="ja"] {
+html[data-lang="zhHant"] .lang-switch__option[data-lang="zhHant"],
+html[data-lang="en"] .lang-switch__option[data-lang="en"] {
     color: #fff;
 }
 
@@ -394,25 +394,47 @@ html[data-lang="ja"] .lang-switch__option[data-lang="ja"] {
     }
 }
 
+/* 手机端：改用「按视口宽度」定尺寸，保证两人像互不重叠、
+   并在中间留出空隙给底部滚动箭头；同时贴边裁切更像插画点缀 */
 @media (max-width: 600px) {
     .hero__deco-img {
-        height: clamp(180px, 28vh, 280px);
-        opacity: 0.45;
+        height: auto;
+        opacity: 0.42;
+        animation-duration: 9s;
     }
 
-    .hero__deco-img--steve { height: clamp(155px, 24vh, 240px); }
-
     .hero__deco-img--arona {
-        left: clamp(20px, 8vw, 56px);
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
-        mask-image: linear-gradient(to right, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
+        width: min(38vw, 165px);
+        left: -2%;
+        bottom: 0;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 100%);
     }
 
     .hero__deco-img--steve {
-        right: clamp(20px, 8vw, 56px);
-        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
-        mask-image: linear-gradient(to left, #000 0%, #000 35%, rgba(0, 0, 0, 0.8) 72%, rgba(0, 0, 0, 0.7) 100%);
+        width: min(34vw, 148px);
+        right: -2%;
+        bottom: 0;
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 100%);
+        mask-image: linear-gradient(to left, #000 0%, #000 42%, rgba(0, 0, 0, 0.55) 100%);
     }
+}
+
+/* 矮屏（小尺寸手机 / 横屏）进一步缩小，避免压住文案与按钮 */
+@media (max-width: 600px) and (max-height: 780px) {
+    .hero__deco-img { opacity: 0.34; }
+    .hero__deco-img--arona { width: min(28vw, 110px); }
+    .hero__deco-img--steve { width: min(24vw, 96px); }
+}
+
+/* 超小屏（如 iPhone SE 一代）：首屏空间不足以容纳装饰，直接隐藏避免拥挤 */
+@media (max-width: 600px) and (max-height: 600px) {
+    .hero__deco { display: none; }
+}
+
+/* 横屏手机：首屏高度很紧，隐藏装饰避免拥挤 */
+@media (max-height: 520px) and (max-width: 900px) {
+    .hero__deco { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -521,6 +543,7 @@ html[data-lang="ja"] .lang-switch__option[data-lang="ja"] {
     bottom: 28px;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 3;
     font-size: 1.6rem;
     color: var(--text-soft);
     text-decoration: none;
@@ -889,7 +912,7 @@ a.feature-card {
 
     .navbar__inner { gap: 8px; }
 
-    /* 语言切换后 logo 可能变长（如日文），允许其收缩省略，保证右侧按钮不溢出 */
+    /* 语言切换后 logo 可能变长（如繁体文案），允许其收缩省略，保证右侧按钮不溢出 */
     .navbar__logo {
         flex: 1 1 auto;
         min-width: 0;
