@@ -3,7 +3,7 @@
 //  上方「共享配置」为语言无关数据；下方 text 为简中/繁中/英文三语文案
 // ==========================================================
 window.SITE_CONFIG = {
-  // ==================== 语言无关的共享配置 ====================
+  // ==================== 共享配置 ====================
   // 头像图片（「关于我」区块，圆形显示）
   avatar: "images/头像.png",
 
@@ -27,6 +27,7 @@ window.SITE_CONFIG = {
   github: "https://github.com/Lxh-57/web",
 
   // ==================== 三语文案（zh 简中 / zhHant 繁中 / en 英文） ====================
+  // 卡片图标支持纯文本或 HTML（图片图标使用 HTML）。
   text: {
     zh: {
       // 网站标题（浏览器标签页显示）
@@ -75,7 +76,6 @@ window.SITE_CONFIG = {
         { date: "2024-08-26", place: "福建龙岩", title: "初中", text: "第一次知道英语的恐怖" },
         { date: "2025-03-24", place: "内蒙海拉尔", title: "编程", text: "原来电脑上有着比英语更难的语言" },
         { date: "2026-07-11", place: "未知属地", title: "蓝蛋", text: "本以为这只是一个普通的技术圈朋友。。。" },
-        { date: "2***-**-**", place: "****", title: "****", text: "*********************[等待批准]" },
       ],
 
       // 页脚版权
@@ -143,7 +143,6 @@ window.SITE_CONFIG = {
         { date: "2024-08-26", place: "Longyan, Fujian", title: "Junior High", text: "The first taste of the horror that is English." },
         { date: "2025-03-24", place: "Hailar, Inner Mongolia", title: "Programming", text: "Turns out computers speak a language even harder than English." },
         { date: "2026-07-11", place: "Unknown Location", title: "Blue Egg", text: "I thought he was just an ordinary friend from the tech circle..." },
-        { date: "2***-**-**", place: "****", title: "****", text: "*********************[Pending Approval]" },
       ],
 
       footer: "Open Source Project",
@@ -205,7 +204,6 @@ window.SITE_CONFIG = {
         { date: "2024-08-26", place: "福建龍巖", title: "國中", text: "第一次知道英語的恐怖" },
         { date: "2025-03-24", place: "內蒙海拉爾", title: "程式設計", text: "原來電腦上有著比英語更難的語言" },
         { date: "2026-07-11", place: "未知屬地", title: "藍蛋", text: "本以為這只是一個普通的技術圈朋友。。。" },
-        { date: "2***-**-**", place: "****", title: "****", text: "*********************[等待批准]" },
       ],
 
       footer: "開源專案",

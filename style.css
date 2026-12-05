@@ -760,13 +760,11 @@ a.feature-card {
     margin-bottom: 6px;
 }
 
-/* 标题：较大字体 */
 .timeline__title {
     font-size: 1.2rem;
     margin-bottom: 8px;
 }
 
-/* 正文：正常字体 */
 .timeline__text {
     color: var(--text);
     font-size: 0.95rem;
@@ -810,7 +808,6 @@ a.feature-card {
     word-break: break-all;
 }
 
-/* B 站 UID：浅灰小字号 */
 .contact__uid {
     color: var(--text-soft);
     font-size: 0.85rem;
@@ -861,9 +858,6 @@ a.feature-card {
     display: none;
 }
 
-/* ==========================================================
-   Toast 提示
-   ========================================================== */
 .toast {
     position: fixed;
     bottom: 32px;

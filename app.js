@@ -46,7 +46,9 @@ document.addEventListener('DOMContentLoaded', () => {
             typeTarget.textContent = '';
             return;
         }
-        let textIndex = 0, charIndex = 0, deleting = false;
+        let textIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
         const tick = () => {
             const current = texts[textIndex];
             charIndex += deleting ? -1 : 1;

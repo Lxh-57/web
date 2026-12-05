@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>个人主页</title>
-    <!-- 引入外部 CSS 文件 -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -82,28 +81,24 @@
             <div class="container">
                 <h2 class="section__title reveal" id="contactTitle">联系我</h2>
                 <div class="contact-list">
-                    <!-- 邮箱 -->
                     <div class="glass contact reveal">
                         <p class="contact__label" id="emailLabel">我的邮箱</p>
                         <p class="contact__email" id="contactEmail"></p>
                         <button class="btn btn--primary" id="copyBtn">复制邮箱</button>
                     </div>
 
-                    <!-- QQ -->
                     <div class="glass contact reveal" id="qqCard">
                         <p class="contact__label" id="qqLabel">我的 QQ 群</p>
                         <p class="contact__email" id="contactQQ"></p>
                         <button class="btn btn--primary" id="copyQQ">复制 QQ</button>
                     </div>
 
-                    <!-- B 站 -->
                     <div class="glass contact reveal" id="biliCard">
                         <p class="contact__label" id="biliLabel">B 站</p>
                         <p class="contact__email" id="contactBiliUid"></p>
                         <a class="btn btn--primary contact__name" id="contactBiliName" href="#" target="_blank" rel="noopener noreferrer"></a>
                     </div>
 
-                    <!-- 我的 QQ -->
                     <div class="glass contact reveal" id="qqMsterCard">
                         <p class="contact__label" id="qqMsterLabel">主人 QQ</p>
                         <p class="contact__uid" id="contactQQMsterNote"></p>
@@ -128,7 +123,6 @@
         </div>
     </footer>
 
-    <!-- Toast 提示 -->
     <div class="toast" id="toast" role="status"></div>
 
     <!-- 内容配置优先于逻辑脚本加载 -->
