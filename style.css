@@ -1,3 +1,5 @@
+/*隐藏鼠标样式*/
+* { cursor: none !important; }
 
 /* ==========================================================
    设计系统（Design Tokens）
@@ -267,7 +269,7 @@ html[data-lang="en"] .lang-switch__option[data-lang="en"] {
 }
 
 .theme-toggle:hover {
-    transform: rotate(20deg) scale(1.08);
+    transform: rotate(0deg) scale(1.08);
     box-shadow: var(--shadow);
 }
 

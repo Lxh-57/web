@@ -2,6 +2,7 @@
 //  网站交互逻辑 —— 内容来自 config.js，无需在此修改文案
 //  支持简中 / 繁中 / 英文三语切换，语言选择持久化
 // ==========================================================
+
 document.addEventListener('DOMContentLoaded', () => {
     const SHARED = window.SITE_CONFIG || {};
     const LANGUAGES = ['zh', 'zhHant', 'en'];

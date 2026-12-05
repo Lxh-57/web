@@ -7,6 +7,19 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    
+    <!-- 更改鼠标样式 -->
+    <div id="custom-cursor" style="position: fixed; pointer-events: none; z-index: 9999; width: 32px; height: 32px; background: url('images/link-c-2.cur');"></div>
+    <script>
+      const cursor = document.getElementById('custom-cursor');
+      document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+      });
+    </script>
+
+
     <!-- 背景装饰光斑 -->
     <div class="blob blob--pink" aria-hidden="true"></div>
     <div class="blob blob--purple" aria-hidden="true"></div>
